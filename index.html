@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saher Iqbal · Front-End Developer</title>
-<meta name="description" content="Saher Iqbal, front-end developer and Computer Science student at UET Taxila. CRM portals, a company app, ad landing pages, mobile UI design and JavaScript apps.">
+<meta name="description" content="Saher Iqbal, front-end developer and Computer Science student. CRM portals, a company app, ad landing pages, mobile UI design and JavaScript apps.">
 <link rel="canonical" href="https://saheriqbaldev-prog.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Saher Iqbal · Front-End Developer">
@@ -18,9 +18,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('si-intro')){sessionStorage.setItem('si-intro','1');d.classList.add('intro-on','intro-hold');}}catch(e){}})(document.documentElement);</script>
 </head>
 <body>
+<div class="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <span class="intro-mark">SI</span>
+    <p class="intro-name"><span><span>Saher</span></span> <span><span>Iqbal</span></span></p>
+    <div class="intro-bar"><i></i></div>
+    <p class="intro-note">Front-end developer · Islamabad</p>
+  </div>
+</div>
 <a class="skip" href="#work">Skip to projects</a>
 
 <header class="site-head">
@@ -42,8 +50,8 @@
     <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="hero-text">
       <p class="eyebrow reveal">Front-end developer · Islamabad, Pakistan</p>
-      <h1 class="reveal">I build web interfaces that are <em>clear</em>, fast and easy to use.</h1>
-      <p class="lead reveal">I'm a Computer Science student at UET Taxila. I've built role-based CRM portals for a company team, a company app that runs on phones and the web, ad landing pages, mobile app designs and small JavaScript apps.</p>
+      <h1 class="headline">I build web interfaces that are <em>clear</em>, fast and easy to use.</h1>
+      <p class="lead reveal">I'm a Computer Science student. I've built role-based CRM portals for a company team, a company app that runs on phones and the web, ad landing pages, mobile app designs and small JavaScript apps.</p>
       <div class="hero-actions reveal">
         <a class="btn btn-dark" href="#work">See my work <span aria-hidden="true">↓</span></a>
         <a class="btn btn-line" href="mailto:saheriqbal.dev@gmail.com">Email me</a>
@@ -57,7 +65,7 @@
       <div class="arch">
         <span class="ring"><img src="assets/img/saher-pfp.webp" width="220" height="220" alt="Portrait of Saher Iqbal"></span>
       </div>
-      <p class="tag tag-a">BS Computer Science · UET Taxila</p>
+      <p class="tag tag-a">BS Computer Science</p>
       <p class="tag tag-b">JavaScript · HTML · CSS</p>
     </div>
   </section>
@@ -270,11 +278,11 @@
         <h2>Strong basics, <em>careful</em> details.</h2>
       </div>
       <div class="about-text reveal">
-        <p>I'm a Computer Science undergraduate at UET Taxila, based in Islamabad. I care about how an interface looks and how it feels: spacing, type, speed, and whether people can find what they need without thinking.</p>
+        <p>I'm a Computer Science undergraduate based in Islamabad. I care about how an interface looks and how it feels: spacing, type, speed, and whether people can find what they need without thinking.</p>
         <p>My base is JavaScript, HTML and CSS, backed by data structures and algorithms. I like taking a real problem, like a sales team that needs different access for different people, and turning it into a tool people use every day.</p>
         <dl class="edu">
-          <div><dt>BS Computer Science</dt><dd>UET Taxila · 2024 – 2028</dd></div>
-          <div><dt>FSc Pre-Engineering</dt><dd>Superior College, Mian Channu · 2022 – 2024</dd></div>
+          <div><dt>BS Computer Science</dt><dd>2024 – 2028</dd></div>
+          <div><dt>FSc Pre-Engineering</dt><dd>2022 – 2024</dd></div>
           <div><dt>Languages</dt><dd>English, Urdu</dd></div>
         </dl>
       </div>
@@ -328,6 +336,7 @@
   </div>
 </footer>
 
+<script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -37,6 +37,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 main { overflow-x: hidden; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+[tabindex="-1"]:focus { outline: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 ::selection { background: color-mix(in srgb, var(--violet) 22%, white); }
@@ -410,6 +414,50 @@ h1 em, h2 em {
 .foot-row a { text-decoration: none; }
 .foot-row a:hover { color: var(--violet-ink); }
 
+/* Intro: first visit in a browser session only */
+.intro { display: none; }
+.intro-on .intro {
+  position: fixed; inset: 0; z-index: 300;
+  display: grid; place-items: center;
+  color: #f3f1ec;
+  background:
+    radial-gradient(620px 420px at 18% 18%, rgba(107, 79, 216, .5), transparent 65%),
+    radial-gradient(540px 400px at 86% 82%, rgba(224, 69, 123, .36), transparent 65%),
+    radial-gradient(440px 320px at 78% 14%, rgba(15, 162, 144, .24), transparent 65%),
+    var(--ink);
+  animation: intro-failsafe 0s 4.5s forwards;
+}
+.intro-inner { display: grid; justify-items: center; gap: 20px; text-align: center; transition: opacity .3s, transform .55s cubic-bezier(.7, 0, .3, 1); }
+.intro-mark {
+  width: 64px; height: 64px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--grad); color: #fff; font: 400 30px/1 var(--serif);
+  animation: intro-pop .75s cubic-bezier(.3, 1.5, .5, 1) both;
+}
+.intro-name { margin: 0; font: 400 clamp(48px, 9vw, 96px)/1 var(--serif); letter-spacing: -.01em; }
+.intro-name > span { display: inline-block; overflow: hidden; padding: .06em .04em .12em; margin: -.06em 0 -.12em; vertical-align: top; }
+.intro-name > span > span { display: inline-block; animation: line-up .85s cubic-bezier(.2, .8, .2, 1) .15s both; }
+.intro-name > span:nth-child(2) > span { animation-delay: .27s; }
+.intro-bar { width: min(220px, 60vw); height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.intro-bar i { display: block; height: 100%; background: var(--grad); transform-origin: 0 50%; animation: intro-fill 1.2s cubic-bezier(.6, 0, .3, 1) .2s both; }
+.intro-note { margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #bcb0ff; animation: fade-in .6s .5s both; }
+.intro-out .intro {
+  transform: translateY(-100%);
+  border-radius: 0 0 50% 50% / 0 0 14vh 14vh;
+  transition: transform .9s cubic-bezier(.75, 0, .2, 1), border-radius .9s;
+}
+.intro-out .intro-inner { opacity: 0; transform: translateY(-48px); }
+.intro-hold .hero .reveal.in { animation-play-state: paused; }
+
+/* Hero headline: lines slide up one after another */
+.js .headline:not(.lines) { visibility: hidden; animation: show-late 0s 2.6s forwards; }
+.headline.lines:not(.lines-done) { display: flex; flex-direction: column; }
+.headline .line { display: block; overflow: hidden; padding: .1em .14em .14em 0; margin: -.1em -.14em -.14em 0; }
+.headline .line-in { display: block; }
+.headline.lines:not(.lines-play) .line-in { transform: translateY(120%); }
+.headline.lines-play .line-in { animation: line-up 1s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .11s) backwards; }
+.headline.lines-done .line, .headline.lines-done .line-in { display: inline; overflow: visible; padding: 0; margin: 0; animation: none; }
+
 /* Reveal on scroll (staggered with --d) */
 .js .reveal:not(.in) { opacity: 0; }
 .js .reveal.in { animation: rise .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) backwards; }
@@ -426,12 +474,20 @@ h1 em, h2 em {
 @keyframes bob { 50% { translate: 0 -9px; } }
 @keyframes twinkle { 50% { transform: scale(.65) rotate(45deg); opacity: .55; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes line-up { from { transform: translateY(120%); } }
+@keyframes intro-pop { from { transform: scale(.3) rotate(-40deg); opacity: 0; } }
+@keyframes intro-fill { from { transform: scaleX(0); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes intro-failsafe { to { visibility: hidden; } }
+@keyframes show-late { to { visibility: visible; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal:not(.in) { opacity: 1; }
   .js .reveal:not(.in) h2::after { transform: none; }
+  .js .headline:not(.lines) { visibility: visible; }
+  .intro-on .intro { display: none; }
   .btn:hover, .mcard:hover, .mini:hover, .skill:hover, .chips li:hover, .thumbs button:hover img, .mcard:hover .mshot img { transform: none; }
 }
 
